@@ -18,6 +18,7 @@ jobs:
           flutter create --platforms=android --org com.muhasebe --project-name fis_tarayici .
           rm -rf test
           echo '-dontwarn com.google.mlkit.vision.text.**' > android/app/proguard-rules.pro
+          sed -i '/signingConfig = signingConfigs.getByName("debug")/a \            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")' android/app/build.gradle.kts
           flutter pub get
           flutter build apk --release --target-platform android-arm64
       - uses: actions/upload-artifact@v4
